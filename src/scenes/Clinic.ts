@@ -12,6 +12,10 @@ import { capCentreTop, capsule, type Capsule } from '../ui-capsule.ts';
 import { GOAL_CARD, GUIDE, QUEUE_BADGE, STYLE_C, fingerAt, fingerOpaqueBox, goalCardWidth, guideCycleMs } from '../feature-style.ts';
 import { caseKey, roomKey } from '../string-keys.ts';
 import { BAR_W, CARD_W, HEART_HIT, OWNER_AT, PET_AT, SELECT_HIT, type Rect } from '../card-layout.ts';
+import {
+  ALL_POLYS, BAR_Y, CHECKOUT_STAND, LABEL_AT, QUEUE_STAND, RECEPTION_STAND, ROOM_POLYS, SEAT_Y, TRAY,
+  bounds, centroid, flatPoints, hitRoom, inflate, pointInPolygon, seatXs,
+} from '../clinic-layout.ts';
 
 export interface LevelRef { cityId: string; levelId: string }
 type Pt = { x: number; y: number };
@@ -20,13 +24,15 @@ type Pt = { x: number; y: number };
 // 820/844 = 0.97, so hit areas are >= 50 logical px and gaps >= 9 to stay >= 48 / 8 CSS px.
 // A guest card is 68 wide: heart hit area y -20..30 (bars), owner/select hit area y 39..117.
 // Card geometry lives in src/card-layout.ts (shared with the spec 23 §7 Q3 test).
-const Y = { door: 104, seat: 268, room: 404, roomH: 160, checkout: 610, bar: 782 };
-const RECEPTION_X = 304;
-const QUEUE_X = [216, 138, 60];
-const CHECKOUT_X = 160;
-const ROOM_W = 122;
-const roomRect = (i: number): Rect => ({ x: 4 + i * (ROOM_W + 8), y: Y.room, w: ROOM_W, h: Y.roomH });
 const inRect = (p: Pt, r: Rect) => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
+
+const strokePoly = (g: Phaser.GameObjects.Graphics, pts: readonly Pt[], close = true) => {
+  if (!pts.length) return;
+  g.beginPath();
+  g.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) g.lineTo(pts[i].x, pts[i].y);
+  if (close) g.closePath();
+};
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 
 interface GuestView {
@@ -73,7 +79,7 @@ export class Clinic extends Phaser.Scene {
   hud!: { time: Capsule; earned: Capsule; lost: Capsule; goal: Capsule };
   private pauseBtn!: Capsule;
   private muteBtn!: Capsule;
-  private rooms: { id: RoomId; rect: Rect; open: boolean; gfx: Phaser.GameObjects.Graphics; prog: Phaser.GameObjects.Rectangle }[] = [];
+  private rooms: { id: RoomId; rect: Rect; poly: readonly Pt[]; open: boolean; gfx: Phaser.GameObjects.Graphics; prog: Phaser.GameObjects.Rectangle }[] = [];
   private toyUi?: { zone: Phaser.GameObjects.Zone; img: Phaser.GameObjects.Image; ring: Phaser.GameObjects.Graphics; label: Phaser.GameObjects.Text; drag: Phaser.GameObjects.Image };
   private reassureUi!: Capsule;
   private bg!: Phaser.GameObjects.Image;
@@ -154,6 +160,7 @@ export class Clinic extends Phaser.Scene {
     document.addEventListener('visibilitychange', this.onVisibility);
     this.events.once('shutdown', () => document.removeEventListener('visibilitychange', this.onVisibility));
     this.openGoalCard();
+    if (params.has('hotspots')) this.drawHotspotOverlay();
   }
 
   // ---------- static scenery ----------
@@ -169,39 +176,58 @@ export class Clinic extends Phaser.Scene {
   }
 
   private buildStatic() {
-    // Door (left) + queue lane, reception desk, waiting seats, rooms, checkout.
-    this.panel(4, 92, 382, 136, 0xffffff, 0.12, 0xffffff);
-    this.panel(6, 112, 40, 110, 0x8d5a3b, 0.45); // door
-    this.panel(RECEPTION_X - 8, 92, 86, 136, COLORS.paper, 0.4);
-    this.label(RECEPTION_X + 35, 92, t('ROOM_RECEPTION'));
+    this.label(LABEL_AT.reception.x, LABEL_AT.reception.y, t('ROOM_RECEPTION'));
 
     const n = this.sim.level.seats;
-    const gap = n >= 5 ? 10 : 16;
-    const total = n * CARD_W + (n - 1) * gap;
-    this.seatX = Array.from({ length: n }, (_, i) => (COLUMN.w - total) / 2 + i * (CARD_W + gap));
-    this.panel(4, 244, 382, 146, 0xffffff, 0.12, 0xffffff);
-    this.label(195, 244, t('ROOM_WAITING'));
-    for (const x of this.seatX) this.panel(x - 2, Y.seat + 34, CARD_W + 4, 84, 0x9fd8cf, 0.45, COLORS.tealDark);
+    this.seatX = seatXs(n);
+    const tray = this.add.graphics().setDepth(-12);
+    tray.fillStyle(COLORS.inkN, 0.45).fillRoundedRect(TRAY.x, TRAY.y, TRAY.w, TRAY.h, TRAY.radius);
+    tray.lineStyle(2, COLORS.inkN, 0.7).strokeRoundedRect(TRAY.x, TRAY.y, TRAY.w, TRAY.h, TRAY.radius);
+    this.label(LABEL_AT.tray.x, LABEL_AT.tray.y, t('ROOM_WAITING'));
 
-    rules.roomOrder.forEach((id, i) => {
-      const rect = roomRect(i);
+    rules.roomOrder.forEach((id) => {
+      const poly = ROOM_POLYS[id];
+      const rect = bounds(poly);
+      const c = centroid(poly);
       const open = this.sim.level.rooms.includes(id);
       const gfx = this.add.graphics().setDepth(-10);
-      const prog = this.add.rectangle(rect.x + 10, rect.y + rect.h - 18, 0, 8, COLORS.teal).setOrigin(0, 0.5).setDepth(-4);
-      this.add.rectangle(rect.x + 10, rect.y + rect.h - 18, rect.w - 20, 8, 0x000000, 0.15).setOrigin(0, 0.5).setDepth(-5);
-      txt(this, rect.x + rect.w / 2, rect.y + 16, t(roomKey(id)), 15, { head: true, color: open ? '#1f2a44' : '#6b7280' }).setOrigin(0.5).setDepth(-4);
+      const label = LABEL_AT[id];
+      const progY = label.y + 18;
+      const progW = Math.min(72, rect.w - 24);
+      this.add.rectangle(label.x, progY, progW, 8, 0x000000, 0.15).setDepth(-5);
+      const prog = this.add.rectangle(label.x - progW / 2, progY, 0, 8, COLORS.teal).setOrigin(0, 0.5).setDepth(-4);
+      txt(this, label.x, label.y, t(roomKey(id)), 15, { head: true, color: open ? '#ffffff' : '#9ca3af', backgroundColor: '#1f2a44cc', padding: { x: 6, y: 2 } }).setOrigin(0.5).setDepth(-4);
       if (!open) {
-        this.add.image(rect.x + rect.w / 2, rect.y + rect.h / 2 + 6, 'overlay-room-closed').setDisplaySize(rect.w - 12, rect.h - 40).setAlpha(0.6).setDepth(-6);
-        this.add.image(rect.x + rect.w / 2, rect.y + rect.h / 2 + 6, 'icon-lock').setDisplaySize(32, 32).setDepth(-4);
+        this.add.image(c.x, c.y, 'overlay-room-closed').setDisplaySize(Math.min(rect.w, 80), Math.min(rect.h, 80)).setAlpha(0.55).setDepth(-6);
+        this.add.image(c.x, c.y, 'icon-lock').setDisplaySize(32, 32).setDepth(-4);
       } else {
-        const zone = this.add.zone(rect.x, rect.y, rect.w, rect.h).setOrigin(0).setInteractive();
+        const geom = new Phaser.Geom.Polygon(flatPoints(poly));
+        const zone = this.add.zone(0, 0, COLUMN.w, COLUMN.h).setOrigin(0);
+        zone.setInteractive(geom, Phaser.Geom.Polygon.Contains);
         zone.setData({ kind: 'room', room: id });
       }
-      this.rooms.push({ id, rect, open, gfx, prog });
+      this.rooms.push({ id, rect, poly, open, gfx, prog });
     });
 
-    this.panel(CHECKOUT_X - 12, Y.checkout + 30, CARD_W + 24, 100, COLORS.paper, 0.45);
-    this.label(CHECKOUT_X + CARD_W / 2, Y.checkout - 26, t('ROOM_CHECKOUT'));
+    this.label(LABEL_AT.checkout.x, LABEL_AT.checkout.y, t('ROOM_CHECKOUT'));
+  }
+
+  /** Review overlay: translucent polygons on the official art. Shown only with ?hotspots. */
+  private drawHotspotOverlay() {
+    const g = this.add.graphics().setDepth(850);
+    const colours: Record<string, number> = {
+      exam: 0x2ee6c0, treatment: 0xff7a4a, pharmacy: 0x9dce6a,
+      reception: 0xf2d14b, checkout: 0x6aa8ff, door: 0xc9a27a, tray: 0xddeeff,
+    };
+    for (const [id, poly] of Object.entries(ALL_POLYS)) {
+      const c = colours[id] ?? 0xffffff;
+      g.fillStyle(c, 0.28);
+      strokePoly(g, poly);
+      g.fillPath();
+      g.lineStyle(2, c, 0.95);
+      strokePoly(g, poly);
+      g.strokePath();
+    }
   }
   private seatX: number[] = [];
 
@@ -215,15 +241,39 @@ export class Clinic extends Phaser.Scene {
       const busy = r.open && this.sim.rooms[r.id] !== null;
       const target = !!sel && sel.room === r.id && !busy;
       const g = r.gfx.clear();
-      g.fillStyle(r.open ? 0xffffff : 0xd1d5db, r.open ? 0.5 : 0.6).fillRoundedRect(r.rect.x, r.rect.y, r.rect.w, r.rect.h, 14);
-      g.lineStyle(target ? 4 : 2, target ? 0xf2b705 : r.open ? COLORS.teal : COLORS.grey, 1).strokeRoundedRect(r.rect.x, r.rect.y, r.rect.w, r.rect.h, 14);
+      // Light fill so the official isometric art stays visible; stroke and the busy ring follow the polygon.
+      g.fillStyle(r.open ? 0xffffff : 0xd1d5db, r.open ? 0.08 : 0.28);
+      strokePoly(g, r.poly);
+      g.fillPath();
+      g.lineStyle(target ? 4 : 2, target ? 0xf2b705 : r.open ? COLORS.teal : COLORS.grey, 1);
+      strokePoly(g, r.poly);
+      g.strokePath();
       if (busy) {
         const R = QUEUE_BADGE.ring;
-        g.lineStyle(R.width, STYLE_C.teal, 1).strokeRoundedRect(r.rect.x - R.outset, r.rect.y - R.outset, r.rect.w + 2 * R.outset, r.rect.h + 2 * R.outset, R.radius);
+        g.lineStyle(R.width, STYLE_C.teal, 1);
+        strokePoly(g, inflate(r.poly, R.outset));
+        g.strokePath();
+      }
+      const queued = this.sim.queue.filter((q) => q.room === r.id).length;
+      const label = LABEL_AT[r.id];
+      if (queued > 0) {
+        const n = String(queued);
+        const cx = label.x + 44;
+        const cy = label.y;
+        g.fillStyle(STYLE_C.teal, 1).fillCircle(cx, cy, 10);
+        if (!r.gfx.getData('qText')) {
+          const txtN = txt(this, cx, cy, n, 12, { head: true, color: '#ffffff' }).setOrigin(0.5).setDepth(-3);
+          r.gfx.setData('qText', txtN);
+        } else {
+          (r.gfx.getData('qText') as Phaser.GameObjects.Text).setText(n).setPosition(cx, cy).setVisible(true);
+        }
+      } else if (r.gfx.getData('qText')) {
+        (r.gfx.getData('qText') as Phaser.GameObjects.Text).setVisible(false);
       }
       const gid = r.open ? this.sim.rooms[r.id] : null;
       const gst = gid != null ? this.sim.guest(gid) : undefined;
-      r.prog.width = gst ? (r.rect.w - 20) * (1 - Math.max(0, gst.timer) / gst.timerTotal) : 0;
+      const progW = Math.min(72, r.rect.w - 24);
+      r.prog.width = gst ? progW * (1 - Math.max(0, gst.timer) / gst.timerTotal) : 0;
     }
   }
 
@@ -260,14 +310,14 @@ export class Clinic extends Phaser.Scene {
 
   private buildBottomBar() {
     const g = this.add.graphics().setDepth(700);
-    g.fillStyle(0xffffff, 0.78).fillRoundedRect(4, Y.bar, 382, 58, 14);
-    g.lineStyle(2, COLORS.inkN, 0.35).strokeRoundedRect(4, Y.bar, 382, 58, 14);
-    const cy = Y.bar + 29;
+    g.fillStyle(0xffffff, 0.78).fillRoundedRect(4, BAR_Y, 382, 58, 14);
+    g.lineStyle(2, COLORS.inkN, 0.35).strokeRoundedRect(4, BAR_Y, 382, 58, 14);
+    const cy = BAR_Y + 29;
     if (this.sim.has('comfortToy')) {
       const ring = this.add.graphics().setDepth(701);
       const img = this.add.image(40, cy, 'prop-comfort-toy').setDisplaySize(46, 46).setDepth(702);
       const label = txt(this, 72, cy, t('TOY_NAME'), 14, { head: true }).setOrigin(0, 0.5).setDepth(701);
-      const zone = this.add.zone(8, Y.bar + 2, 64, 54).setOrigin(0).setInteractive().setDepth(703);
+      const zone = this.add.zone(8, BAR_Y + 2, 64, 54).setOrigin(0).setInteractive().setDepth(703);
       zone.setData({ kind: 'toy' });
       const drag = this.add.image(0, 0, 'prop-comfort-toy').setDisplaySize(44, 44).setDepth(950).setVisible(false);
       this.toyUi = { zone, img, ring, label, drag };
@@ -291,8 +341,8 @@ export class Clinic extends Phaser.Scene {
 
   // ---------- guests ----------
   private makeView(g: Guest): GuestView {
-    const owner = this.add.container(-90, Y.door).setDepth(100);
-    const pet = this.add.container(-90, Y.door).setDepth(101);
+    const owner = this.add.container(-90, SEAT_Y).setDepth(100);
+    const pet = this.add.container(-90, SEAT_Y).setDepth(101);
     const outline = this.add.graphics().setVisible(false);
     outline.lineStyle(3, 0xf2b705, 1).strokeRoundedRect(-3, 34, CARD_W + 6, 86, 12);
     const ring = this.add.graphics();
@@ -335,18 +385,19 @@ export class Clinic extends Phaser.Scene {
     switch (g.phase) {
       case 'door': {
         const i = this.sim.doorQueue().findIndex((d) => d.id === g.id);
-        if (i === 0 && !this.sim.guests.some((x) => x.phase === 'checkin')) return { x: RECEPTION_X, y: Y.door };
+        if (i === 0 && !this.sim.guests.some((x) => x.phase === 'checkin')) return { ...RECEPTION_STAND };
         const slot = this.sim.guests.some((x) => x.phase === 'checkin') ? i : i - 1;
-        return { x: QUEUE_X[Math.min(slot, QUEUE_X.length - 1)], y: Y.door };
+        const p = QUEUE_STAND[Math.min(Math.max(slot, 0), QUEUE_STAND.length - 1)];
+        return { ...p };
       }
       case 'checkin':
-        return { x: RECEPTION_X, y: Y.door };
+        return { ...RECEPTION_STAND };
       case 'waiting':
       case 'treating':
       case 'toCheckout':
-        return { x: this.seatX[g.seat], y: Y.seat };
+        return { x: this.seatX[g.seat], y: SEAT_Y };
       case 'checkout':
-        return { x: CHECKOUT_X, y: Y.checkout };
+        return { ...CHECKOUT_STAND };
       default:
         return null;
     }
@@ -354,8 +405,8 @@ export class Clinic extends Phaser.Scene {
 
   private petTarget(g: Guest, owner: Pt): Pt {
     if (g.phase === 'treating') {
-      const r = this.roomOf(g.room)!.rect;
-      return { x: r.x + r.w / 2 - PET_AT.x, y: r.y + r.h / 2 + 4 - PET_AT.y };
+      const c = centroid(this.roomOf(g.room)!.poly);
+      return { x: c.x - PET_AT.x, y: c.y - PET_AT.y + 8 };
     }
     return owner;
   }
@@ -385,7 +436,7 @@ export class Clinic extends Phaser.Scene {
     if (g.phase !== 'door') return false;
     const i = this.sim.doorQueue().findIndex((d) => d.id === g.id);
     const checkingIn = this.sim.guests.some((x) => x.phase === 'checkin');
-    return (checkingIn ? i : i - 1) >= QUEUE_X.length;
+    return (checkingIn ? i : i - 1) >= QUEUE_STAND.length;
   }
 
   private syncGuests(now: number) {
@@ -557,7 +608,7 @@ export class Clinic extends Phaser.Scene {
       const at = { x: p.worldX, y: p.worldY };
       if (pr.drag) {
         if (pr.kind === 'guest') {
-          const room = this.rooms.find((r) => r.open && inRect(at, r.rect));
+          const roomId = hitRoom(at); const room = roomId ? this.rooms.find((r) => r.open && r.id === roomId) : undefined;
           if (room) this.tryDispatch(pr.id!, room.id);
         } else {
           this.toyUi!.drag.setVisible(false);
@@ -745,7 +796,7 @@ export class Clinic extends Phaser.Scene {
     this.bubbles++;
     const src = fromPet ? v.pet : v.owner;
     const x = Phaser.Math.Clamp(src.x + CARD_W / 2, 80, COLUMN.w - 80);
-    const below = src.y < Y.seat - 40; // door row: the HUD is above, so speak downwards
+    const below = src.y < SEAT_Y - 40; // tray guests speak up; others speak down away from the HUD
     const b = txt(this, x, below ? src.y + 122 : src.y - 22, s, 13, {
       color: '#1f2a44', backgroundColor: fromPet ? '#e0f2fe' : '#ffffff', padding: { x: 8, y: 5 }, align: 'center', wordWrap: { width: 150 },
     }).setOrigin(0.5, below ? 0 : 1).setDepth(800).setAlpha(0);
@@ -958,7 +1009,7 @@ export class Clinic extends Phaser.Scene {
     const bh = gd.bubble.height;
     const upper = gd.hole.y + gd.hole.h / 2 < COLUMN.h / 2;
     const y = upper
-      ? Math.min(gd.hole.y + gd.hole.h + G.feather + G.bubble.gapFromHole, Y.bar - 12 - bh)
+      ? Math.min(gd.hole.y + gd.hole.h + G.feather + G.bubble.gapFromHole, BAR_Y - 12 - bh)
       : Math.max(this.hud.goal.box.y + 24, gd.hole.y - G.feather - G.bubble.gapFromHole - bh);
     gd.bubble.setPosition(COLUMN.w / 2, y);
     this.placeFinger();
@@ -1165,7 +1216,7 @@ export class Clinic extends Phaser.Scene {
       u.img.setAlpha(st === 'ready' ? 1 : 0.35);
       u.label.setText(st === 'ready' ? t('TOY_NAME') : st === 'cooldown' || st === 'active' ? `${t('TOY_NAME')} ${Math.ceil(s.toy.left + (st === 'active' ? this.city.comfortToy.cooldownSec : 0))}` : t('TOY_NAME'));
       u.ring.clear();
-      if (this.toySelected && st === 'ready') u.ring.lineStyle(4, 0xf2b705, 1).strokeRoundedRect(10, Y.bar + 4, 60, 50, 12);
+      if (this.toySelected && st === 'ready') u.ring.lineStyle(4, 0xf2b705, 1).strokeRoundedRect(10, BAR_Y + 4, 60, 50, 12);
       if (st !== 'ready') this.toySelected = false;
     }
   }
@@ -1352,7 +1403,12 @@ export class Clinic extends Phaser.Scene {
         labelBox: this.caseLabelRect(g.id),
       };
     });
-    const rooms = Object.fromEntries(this.rooms.map((r) => [r.id, scr(r.rect.x + r.rect.w / 2, r.rect.y + r.rect.h / 2)]));
+        const rooms = Object.fromEntries(this.rooms.map((r) => {
+      const c = centroid(r.poly);
+      return [r.id, scr(c.x, c.y)];
+    }));
+    const roomBoxes = Object.fromEntries(this.rooms.map((r) => [r.id, { ...r.rect }]));
+
     const c = this.card;
     const gd = this.guide;
     const capInfo = (k: Capsule) => ({ x: k.box.x, w: k.w, h: k.h, labelLeft: k.label!.x + k.w / 2, labelRight: k.w / 2 - (k.label!.x + k.label!.width) });
@@ -1382,12 +1438,12 @@ export class Clinic extends Phaser.Scene {
       }),
       shakeMax: this.shakeMax, announced: this.announced,
       ringRooms: this.rooms.filter((r) => r.open && this.sim.rooms[r.id] !== null).map((r) => r.id),
-      hudRects: { top: this.hud.goal.box.y + this.hud.goal.h / 2, bar: Y.bar },
-      guests, rooms, paused: this.paused, finished: this.finished,
+      hudRects: { top: this.hud.goal.box.y + this.hud.goal.h / 2, bar: BAR_Y },
+      guests, rooms, roomBoxes, paused: this.paused, finished: this.finished,
       reassureReady: this.sim.reassureCd <= 0, freeSeat: this.sim.freeSeat() >= 0, selected: this.selected, toySelected: this.toySelected,
       view: this.view, zoom: cam.zoom,
       pause: scr(this.pauseBtn.box.x, this.pauseBtn.box.y),
-      toy: this.toyUi ? scr(40, Y.bar + 29) : null,
+      toy: this.toyUi ? scr(40, BAR_Y + 29) : null,
       hud: { goalRight: scr(this.hud.goal.right(), 0).x, pauseLeft: scr(this.pauseBtn.left(), 0).x, lostRight: scr(this.hud.lost.right(), 0).x, goalH: this.hud.goal.label!.height },
     };
   }

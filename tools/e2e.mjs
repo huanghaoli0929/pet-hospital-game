@@ -59,6 +59,12 @@ if (!(await up())) { console.log('FAIL server did not start'); process.exit(1); 
 
 const L1_KEYS = ['TUTORIAL_1', 'TUTORIAL_2', 'TUTORIAL_3', 'TUTORIAL_4', 'TUTORIAL_QUEUE', 'TUTORIAL_5', 'TUTORIAL_6'];
 const ALL_TIPS = [...L1_KEYS, 'TUTORIAL_7', 'TUTORIAL_7_TAP', 'TUTORIAL_8', 'TUTORIAL_9'];
+/** Guide cut-out follows the room AABB; rooms[id] is the polygon centroid (click point). */
+const cutoutOnRoom = (guide, box) => {
+  const r = guide?.targetRect;
+  return !!r && !!box && Math.abs(r.x - box.x) < 2 && Math.abs(r.y - box.y) < 2 && Math.abs(r.w - box.w) < 2 && Math.abs(r.h - box.h) < 2;
+};
+
 const seededSave = (stars, seen = ALL_TIPS) => JSON.stringify({
   version: 2, createdAt: 1, updatedAt: 1, coins: 0, levelStars: stars, bestCoins: {}, unlockedCities: ['melbourne'],
   tutorialSeen: Object.fromEntries(seen.map((k) => [k, true])), settings: { sound: false, reduceMotion: 'device' },
@@ -532,7 +538,7 @@ async function walkL1(page, label) {
   await page.waitForTimeout(300);
   x = await targets(page);
   const rr = x.guide?.targetRect;
-  const nearRoom = rr && Math.abs(x.guide.target.x - x.rooms.exam.x) < 2 && Math.abs(x.guide.target.y - x.rooms.exam.y) < 2;
+  const nearRoom = cutoutOnRoom(x.guide, x.roomBoxes?.exam);
   s7('T5', x.guide?.sub === 1 && nearRoom && Math.abs(x.guide.finger.x - (rr.x + rr.w / 2 + 8)) < 25, `${label}: after the card, cut-out and finger move to Exam`);
   s7('T4', !!rr && x.guide.hole.x === rr.x - 16 && x.guide.hole.w === rr.w + 32, `${label}: one cut-out (the current sub-step) = target outset 16`);
   await clickT(page, x.guide.target);
@@ -590,7 +596,7 @@ async function walkL1(page, label) {
   await clickT(page, x.guide.target);
   await page.waitForTimeout(300);
   x = await targets(page);
-  s7('T5', x.guide?.sub === 1 && Math.abs(x.guide.target.x - x.rooms[busyRoom].x) < 2 && Math.abs(x.guide.target.y - x.rooms[busyRoom].y) < 2, `${label}: after the pet, cut-out and finger move to the busy ${busyRoom}`);
+  s7('T5', x.guide?.sub === 1 && cutoutOnRoom(x.guide, x.roomBoxes?.[busyRoom]), `${label}: after the pet, cut-out and finger move to the busy ${busyRoom}`);
   await clickT(page, x.guide.target);
   await page.waitForTimeout(350);
   x = await targets(page);
@@ -660,7 +666,7 @@ async function guideL2L3(levelId) {
     shown.push(st?.guide.key);
     const dog = st && st.guests.find((g) => g.id === st.selected);
     s7('T9', st?.guide.key === 'TUTORIAL_8' && dog?.pet === 'dog' && dog.phase === 'waiting', `${label}: TUTORIAL_8 comes with a dog that has arrived (dog pre-selected; dogs at the toy step: ${dogsAtToyStep}) [${st?.guide.key}]`);
-    s7('T4', !!st && Math.abs(st.guide.target.x - st.rooms.treatment.x) < 2, `${label}: TUTORIAL_8 single cut-out on Treatment`);
+    s7('T4', !!st && cutoutOnRoom(st.guide, st.roomBoxes?.treatment), `${label}: TUTORIAL_8 single cut-out on Treatment`);
     await clickT(page, st.guide.target);
     await page.waitForTimeout(300);
     x = await targets(page);
