@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="description" content="Open a clinic in every corner of the world." />
+    <link rel="icon" href="data:,">
+    <title>Paws Around the World</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #1b1b2f; }
+      body { touch-action: none; overscroll-behavior: none; user-select: none; -webkit-user-select: none; overflow: hidden; }
+      #wrap {
+        box-sizing: border-box; height: 100dvh;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      }
+      #game { width: 100%; height: 100%; }
+      #game canvas { display: block; }
+      .sr-only { position: fixed; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="wrap"><div id="game" role="application" aria-label="Paws Around the World"></div></div>
+    <div id="live" class="sr-only" aria-live="polite"></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "recommendedGameName": "Paws Around the World",
+  "notesForDevelopers": "Keys follow screens and labels in work order 11 section 5 and design doc 20. Placeholders: {opened} {total} {n} {max} {goal} {seconds} {max_lost}. {goal} is a bare number (for example 120), never a currency symbol; the word coins is already in the string. All player-facing values are English. Do not ship markdown notes. Paws Around the World is the working name; the final name is for HHL. Alternates: Clinic Voyage, Paw and Patch. City list matches design doc 20 and app/src/data/cities/index.json as of 2026-12-06: Melbourne open; Tokyo, London, Paris, New York, Cape Town locked. Currency is coins, shown as a coin icon plus a number in the HUD; do not use a currency symbol. Best on the results screen is the most coins earned in this level; stars are shown separately. Reduce motion follows the device setting by default; the player can override it. SETTINGS_REDUCE_MOTION_FOLLOWING is the status when still following the device. SETTINGS_REDUCE_MOTION_USE_DEVICE restores that after an override. TUTORIAL_7 assumes drag-and-drop. If the toy is tap-then-tap, use TUTORIAL_7_TAP instead and do not show TUTORIAL_7. Pause keeps the World map button (BTN_MAP). Added 2026-12-06: GOAL_CARD_* , GOAL_STAR_* , BTN_START , A11Y_START , TUTORIAL_QUEUE , A11Y_QUEUE_* . New placeholders: {city} is the translated city name; {avg} is a bare average-satisfaction number from rules.levelStars. {n} means level index in GOAL_CARD_KICKER, queue position in A11Y_QUEUE_ADDED, and guests lost in HUD_LOST. TUTORIAL_QUEUE sits after TUTORIAL_4 in tutorialOrder. GOAL_STAR_2 and GOAL_STAR_3 are expected to wrap on the 335-wide card at 15 px body; do not drop conditions to force one line. If the toy control is tap-then-tap, keep using TUTORIAL_7_TAP. Added 2026-12-07: LOADING_CLINIC and A11Y_LOADING. Visible line uses a typographic ellipsis (U+2026), not three periods. Use these only when entering the clinic. Do not reuse them for world-map or results transitions.",
+  "strings": {
+    "TITLE_GAME_NAME": "Paws Around the World",
+    "TITLE_TAGLINE": "Open a clinic in every corner of the world.",
+    "TITLE_TAP_TO_START": "Tap to start",
+    "BTN_PLAY": "Play",
+    "A11Y_PLAY": "Play level",
+    "BTN_START": "Start",
+    "A11Y_START": "Start level",
+    "LOADING_CLINIC": "Preparing the clinic…",
+    "A11Y_LOADING": "Preparing the clinic",
+    "BTN_SETTINGS": "Settings",
+    "BTN_RETRY": "Retry",
+    "A11Y_RETRY": "Retry level",
+    "BTN_NEXT": "Next",
+    "A11Y_NEXT": "Go to next level",
+    "BTN_PAUSE": "Pause",
+    "A11Y_PAUSE": "Pause game",
+    "BTN_RESUME": "Resume",
+    "A11Y_RESUME": "Resume game",
+    "BTN_MUTE": "Mute",
+    "A11Y_MUTE": "Mute sound",
+    "BTN_UNMUTE": "Unmute",
+    "A11Y_UNMUTE": "Unmute sound",
+    "BTN_MAP": "World map",
+    "A11Y_MAP": "Back to world map",
+    "BTN_BACK": "Back",
+    "BTN_REASSURE": "Reassure",
+    "A11Y_REASSURE": "Reassure owner",
+    "BTN_COLLECT": "Collect",
+    "A11Y_COLLECT": "Collect payment",
+    "TUTORIAL_GOT_IT": "Got it",
+    "TUTORIAL_SKIP": "Skip tips",
+    "ROOM_RECEPTION": "Reception",
+    "ROOM_WAITING": "Waiting Room",
+    "ROOM_EXAM": "Exam",
+    "ROOM_TREATMENT": "Treatment",
+    "ROOM_PHARMACY": "Pharmacy",
+    "ROOM_CHECKOUT": "Checkout",
+    "PET_CAT": "Cat",
+    "PET_DOG": "Dog",
+    "PET_RABBIT": "Rabbit",
+    "CASE_CHECKUP": "Checkup",
+    "CASE_SORE_PAW": "Sore Paw",
+    "CASE_TUMMY_TROUBLE": "Tummy Trouble",
+    "TOY_NAME": "Comfort Toy",
+    "TOY_HINT": "Drop it on one waiting pet. Their mood lifts for a few seconds.",
+    "A11Y_TOY": "Give Comfort Toy to a pet",
+    "A11Y_QUEUE_ADDED": "Queued. Position {n}.",
+    "A11Y_QUEUE_CANCELLED": "Removed from the queue.",
+    "A11Y_QUEUE_FULL": "Queue is full.",
+    "HUD_LOST": "Lost {n}/{max}",
+    "STAT_EARNED": "Earned",
+    "STAT_LOST": "Guests lost",
+    "STAT_BEST": "Best",
+    "LEVEL_MEL_1_TITLE": "First Day on Laneway",
+    "LEVEL_MEL_1_GOAL": "Earn 120 coins in 75 seconds. Lose up to 2 guests.",
+    "LEVEL_MEL_2_TITLE": "Tram Stop Rush",
+    "LEVEL_MEL_2_GOAL": "Earn 220 coins in 90 seconds. Lose up to 2 guests.",
+    "LEVEL_MEL_3_TITLE": "Laneway Lunch Rush",
+    "LEVEL_MEL_3_GOAL": "Earn 350 coins in 100 seconds. Lose up to 2 guests.",
+    "LEVEL_GOAL_TPL": "Earn {goal} coins in {seconds} seconds. Lose up to {max_lost} guests.",
+    "HUD_GOAL_L1": "120 coins in 75s. Max 2 guests lost.",
+    "HUD_GOAL_L2": "220 coins in 90s. Max 2 guests lost.",
+    "HUD_GOAL_L3": "350 coins in 100s. Max 2 guests lost.",
+    "GOAL_CARD_KICKER": "Level {n} · {city}",
+    "GOAL_CARD_COINS": "{goal} coins",
+    "GOAL_CARD_TIME": "{seconds} seconds",
+    "GOAL_STAR_1": "Reach {goal} coins. Lose up to {max_lost} guests.",
+    "GOAL_STAR_2": "Meet the one-star goal. Average satisfaction {avg} or more.",
+    "GOAL_STAR_3": "Reach {goal} coins. No guests lost. Average satisfaction {avg} or more.",
+    "TUTORIAL_1": "Your first guest: a neighbour and their cat. Tap the owner.",
+    "TUTORIAL_2": "The heart bar shows the owner's patience.",
+    "TUTORIAL_3": "Tap the cat, then tap the Exam room.",
+    "TUTORIAL_4": "The paw bar shows the pet's mood. Happier pets, bigger tips.",
+    "TUTORIAL_QUEUE": "Tap a waiting pet, then the busy room. They'll wait their turn.",
+    "TUTORIAL_5": "Worried owner? Tap their heart to reassure them.",
+    "TUTORIAL_6": "Tap the owner to collect payment.",
+    "TUTORIAL_7": "Drop the Comfort Toy on a waiting pet to lift their mood.",
+    "TUTORIAL_7_TAP": "Tap the Comfort Toy, then a waiting pet, to lift their mood.",
+    "TUTORIAL_8": "A dog with a sore paw. Send them to Treatment.",
+    "TUTORIAL_9": "Send pets with tummy trouble to Pharmacy. Rabbits get nervous fast.",
+    "RESULT_STAR3_H1": "What a shift!",
+    "RESULT_STAR3_SUB": "Nobody left early!",
+    "RESULT_STAR2_H1": "Great shift!",
+    "RESULT_STAR2_SUB": "You hit your goal this shift.",
+    "RESULT_STAR1_H1": "Goal met!",
+    "RESULT_STAR1_SUB": "Goal reached. Keep both bars up for better tips.",
+    "RESULT_FAIL_H1": "Not quite this shift",
+    "RESULT_FAIL_SUB_EARN": "Time ran out before you reached {goal} coins.",
+    "RESULT_FAIL_SUB_LOST": "Too many guests left before checkout.",
+    "RESULT_FAIL_SUB_ANY": "You can try this shift again.",
+    "PAUSE_H1": "Paused",
+    "SETTINGS_H1": "Settings",
+    "SETTINGS_DISCLAIMER": "This is a game. It is not veterinary advice.",
+    "SETTINGS_REDUCE_MOTION": "Reduce motion",
+    "SETTINGS_REDUCE_MOTION_ON": "On",
+    "SETTINGS_REDUCE_MOTION_OFF": "Off",
+    "SETTINGS_REDUCE_MOTION_FOLLOWING": "Following device setting",
+    "SETTINGS_REDUCE_MOTION_USE_DEVICE": "Use device setting",
+    "SETTINGS_SOUND": "Sound",
+    "MAP_CLINICS_OPENED": "Clinics opened {opened} / {total}",
+    "MAP_COMING_SOON": "Coming soon",
+    "MAP_LOCKED_HINT": "We're still building this clinic. Check back soon!",
+    "CITY_MELBOURNE": "Melbourne",
+    "CITY_TOKYO": "Tokyo",
+    "CITY_LONDON": "London",
+    "CITY_PARIS": "Paris",
+    "CITY_NEW_YORK": "New York",
+    "CITY_CAPE_TOWN": "Cape Town",
+    "REASSURE_OWNER_1": "Thanks, that helps.",
+    "REASSURE_OWNER_2": "Okay. They're in good hands.",
+    "REASSURE_OWNER_3": "Okay. I can breathe now.",
+    "OWNER_WAITING_1": "Nice spot, this laneway.",
+    "OWNER_WAITING_2": "We're next, I hope!",
+    "OWNER_WAITING_3": "Happy to wait. No worries.",
+    "OWNER_IMPATIENT_1": "Is it much longer?",
+    "OWNER_IMPATIENT_2": "My tram leaves soon.",
+    "OWNER_IMPATIENT_3": "Still waiting over here!",
+    "OWNER_WORRIED_1": "Will my buddy be okay?",
+    "OWNER_WORRIED_2": "Not their usual self today.",
+    "OWNER_WORRIED_3": "Sorry, I'm a bit nervous.",
+    "OWNER_PLEASED_1": "Thanks heaps!",
+    "OWNER_PLEASED_2": "You were gentle with them.",
+    "OWNER_PLEASED_3": "We'll come here next time.",
+    "OWNER_LEAVING_1": "Sorry, we have to go.",
+    "OWNER_LEAVING_2": "We'll try another day.",
+    "OWNER_LEAVING_3": "Can't wait any longer. Bye!",
+    "PET_CALM_1": "All good here.",
+    "PET_CALM_2": "Snooze time?",
+    "PET_CALM_3": "This place smells nice.",
+    "PET_UNEASY_1": "Hmm, new smells.",
+    "PET_UNEASY_2": "Where are we?",
+    "PET_UNEASY_3": "Not sure about this.",
+    "PET_SCARED_1": "A bit much in here.",
+    "PET_SCARED_2": "Can I hide for a bit?",
+    "PET_SCARED_3": "Stay close, please!",
+    "PET_PANIC_1": "Not going in yet!",
+    "PET_PANIC_2": "Need a minute first.",
+    "PET_PANIC_3": "Too much! Hold me?",
+    "PET_COMFORTED_1": "Ooh, a toy!",
+    "PET_COMFORTED_2": "Ahh, that's better.",
+    "PET_COMFORTED_3": "Can I keep it?",
+    "DOC_TITLE": "Paws Around the World",
+    "ALT_TITLE_SCENE": "An owner and their pet at the clinic door"
+  },
+  "tutorialOrder": [
+    "TUTORIAL_1",
+    "TUTORIAL_2",
+    "TUTORIAL_3",
+    "TUTORIAL_4",
+    "TUTORIAL_QUEUE",
+    "TUTORIAL_5",
+    "TUTORIAL_6",
+    "TUTORIAL_7",
+    "TUTORIAL_8",
+    "TUTORIAL_9"
+  ],
+  "ownerBubbles": {
+    "waiting": [
+      "OWNER_WAITING_1",
+      "OWNER_WAITING_2",
+      "OWNER_WAITING_3"
+    ],
+    "impatient": [
+      "OWNER_IMPATIENT_1",
+      "OWNER_IMPATIENT_2",
+      "OWNER_IMPATIENT_3"
+    ],
+    "worried": [
+      "OWNER_WORRIED_1",
+      "OWNER_WORRIED_2",
+      "OWNER_WORRIED_3"
+    ],
+    "reassured": [
+      "REASSURE_OWNER_1",
+      "REASSURE_OWNER_2",
+      "REASSURE_OWNER_3"
+    ],
+    "pleased": [
+      "OWNER_PLEASED_1",
+      "OWNER_PLEASED_2",
+      "OWNER_PLEASED_3"
+    ],
+    "leaving": [
+      "OWNER_LEAVING_1",
+      "OWNER_LEAVING_2",
+      "OWNER_LEAVING_3"
+    ]
+  },
+  "petBubbles": {
+    "calm": [
+      "PET_CALM_1",
+      "PET_CALM_2",
+      "PET_CALM_3"
+    ],
+    "uneasy": [
+      "PET_UNEASY_1",
+      "PET_UNEASY_2",
+      "PET_UNEASY_3"
+    ],
+    "scared": [
+      "PET_SCARED_1",
+      "PET_SCARED_2",
+      "PET_SCARED_3"
+    ],
+    "panic": [
+      "PET_PANIC_1",
+      "PET_PANIC_2",
+      "PET_PANIC_3"
+    ],
+    "comforted": [
+      "PET_COMFORTED_1",
+      "PET_COMFORTED_2",
+      "PET_COMFORTED_3"
+    ]
+  },
+  "cities": [
+    {
+      "id": "melbourne",
+      "key": "CITY_MELBOURNE",
+      "locked": false
+    },
+    {
+      "id": "tokyo",
+      "key": "CITY_TOKYO",
+      "locked": true
+    },
+    {
+      "id": "london",
+      "key": "CITY_LONDON",
+      "locked": true
+    },
+    {
+      "id": "paris",
+      "key": "CITY_PARIS",
+      "locked": true
+    },
+    {
+      "id": "newYork",
+      "key": "CITY_NEW_YORK",
+      "locked": true
+    },
+    {
+      "id": "capeTown",
+      "key": "CITY_CAPE_TOWN",
+      "locked": true
+    }
+  ],
+  "levels": [
+    {
+      "id": "mel-1",
+      "titleKey": "LEVEL_MEL_1_TITLE",
+      "goalKey": "LEVEL_MEL_1_GOAL",
+      "hudGoalKey": "HUD_GOAL_L1"
+    },
+    {
+      "id": "mel-2",
+      "titleKey": "LEVEL_MEL_2_TITLE",
+      "goalKey": "LEVEL_MEL_2_GOAL",
+      "hudGoalKey": "HUD_GOAL_L2"
+    },
+    {
+      "id": "mel-3",
+      "titleKey": "LEVEL_MEL_3_TITLE",
+      "goalKey": "LEVEL_MEL_3_GOAL",
+      "hudGoalKey": "HUD_GOAL_L3"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+node_modules/
+release/
+shots/
+artifacts/
+*.local
+.env*
+graphify-out/
+
+# Internal docs: keep locally, do not publish (Friday / design director, 2026-12-07)
+ASSET-SPEC.md
+DEV-NOTES-gameplay.md
+PROGRESS.md

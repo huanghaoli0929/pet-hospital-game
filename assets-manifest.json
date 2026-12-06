@@ -1,0 +1,314 @@
+{
+  "generated": "2026-12-06",
+  "rule": "Every file under src/assets has one entry. Update this file whenever an asset is added or replaced.",
+  "assets": [
+    {
+      "file": "src/assets/audio/bong_001.wav",
+      "source": "Kenney Interface Sounds",
+      "license": "CC0-1.0",
+      "url": "https://kenney.nl/assets/interface-sounds",
+      "note": "bong_001.ogg from the pack, converted to WAV locally."
+    },
+    {
+      "file": "src/assets/audio/click_002.wav",
+      "source": "Kenney Interface Sounds",
+      "license": "CC0-1.0",
+      "url": "https://kenney.nl/assets/interface-sounds",
+      "note": "click_002.ogg from the pack, converted to WAV locally."
+    },
+    {
+      "file": "src/assets/audio/confirmation_001.wav",
+      "source": "Kenney Interface Sounds",
+      "license": "CC0-1.0",
+      "url": "https://kenney.nl/assets/interface-sounds",
+      "note": "confirmation_001.ogg from the pack, converted to WAV locally."
+    },
+    {
+      "file": "src/assets/audio/drop_002.wav",
+      "source": "Kenney Interface Sounds",
+      "license": "CC0-1.0",
+      "url": "https://kenney.nl/assets/interface-sounds",
+      "note": "drop_002.ogg from the pack, converted to WAV locally."
+    },
+    {
+      "file": "src/assets/audio/error_004.wav",
+      "source": "Kenney Interface Sounds",
+      "license": "CC0-1.0",
+      "url": "https://kenney.nl/assets/interface-sounds",
+      "note": "error_004.ogg from the pack, converted to WAV locally."
+    },
+    {
+      "file": "src/assets/audio/maximize_006.wav",
+      "source": "Kenney Interface Sounds",
+      "license": "CC0-1.0",
+      "url": "https://kenney.nl/assets/interface-sounds",
+      "note": "maximize_006.ogg from the pack, converted to WAV locally."
+    },
+    {
+      "file": "src/assets/audio/select_003.wav",
+      "source": "Kenney Interface Sounds",
+      "license": "CC0-1.0",
+      "url": "https://kenney.nl/assets/interface-sounds",
+      "note": "select_003.ogg from the pack, converted to WAV locally."
+    },
+    {
+      "file": "src/assets/img/badge-clinic.png",
+      "source": "Local placeholder (project script)",
+      "license": "CC0-1.0 (project author)",
+      "url": "",
+      "note": "placeholder: replace (grey placeholder awaiting GPT art; keep key, size and anchor)"
+    },
+    {
+      "file": "src/assets/img/badge-lock.png",
+      "source": "Google Noto Emoji (2D PNG)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Fallback art from emoji_u1f512 (lock), resized to the ASSET-SPEC size. Final GPT art will overwrite this file (same key, size, anchor)."
+    },
+    {
+      "file": "src/assets/img/bg-clinic-melbourne.png",
+      "source": "chatmodel.ai, Nano Banana Pro (upstream Google Gemini 3 Pro Image), generated 2026-12-06; final art batch 1, copied unchanged from the art team batch-1 output folder",
+      "license": "Use rights per platform and upstream terms (checked 2026-12-06)",
+      "url": "https://www.chatmodel.ai/image/0reNCNLXFe7lXD9v ; terms: https://www.chatmodel.ai/legal/terms-and-conditions ; https://ai.google.dev/gemini-api/terms",
+      "note": "Final art (approved by design director and Friday 2026-12-06). Details in LICENSES.md."
+    },
+    {
+      "file": "src/assets/img/bg-street-melbourne.png",
+      "source": "Local Style C placeholder (solid Sage/Teal #45A999)",
+      "license": "CC0-1.0 (project author)",
+      "url": "",
+      "note": "Solid Style C Teal #45A999, same file name and size as the grey block it replaces (2026-12-07). Replace with official art (same file name, size and anchor)."
+    },
+    {
+      "file": "src/assets/img/bg-world-map.png",
+      "source": "chatmodel.ai, Nano Banana Pro (upstream Google Gemini 3 Pro Image), generated 2026-12-06; final art batch 1, copied unchanged from the art team batch-1 output folder",
+      "license": "Use rights per platform and upstream terms (checked 2026-12-06) ; land shapes guided by Natural Earth (public domain)",
+      "url": "https://www.chatmodel.ai/image/pWOvhgweq8CTtG9r ; https://www.chatmodel.ai/image/CyqVh9tntZggaNTE ; terms: https://www.chatmodel.ai/legal/terms-and-conditions ; https://ai.google.dev/gemini-api/terms",
+      "note": "Final art (approved by design director and Friday 2026-12-06). Details in LICENSES.md."
+    },
+    {
+      "file": "src/assets/img/emote-angry.png",
+      "source": "Kenney Emotes Pack",
+      "license": "CC0-1.0",
+      "url": "https://kenney.nl/assets/emotes-pack",
+      "note": "Fallback emote bubble, resized."
+    },
+    {
+      "file": "src/assets/img/emote-happy.png",
+      "source": "Kenney Emotes Pack",
+      "license": "CC0-1.0",
+      "url": "https://kenney.nl/assets/emotes-pack",
+      "note": "Fallback emote bubble, resized."
+    },
+    {
+      "file": "src/assets/img/emote-worried.png",
+      "source": "Kenney Emotes Pack",
+      "license": "CC0-1.0",
+      "url": "https://kenney.nl/assets/emotes-pack",
+      "note": "Fallback emote bubble, resized."
+    },
+    {
+      "file": "src/assets/img/guide-finger.png",
+      "source": "Kenney Input Prompts 1.5a, file Touch/Double/touch_finger_one.png, locally recoloured (Cream fill #F6EFDC, Ink stroke #20223C, about 4 px on the 128 canvas)",
+      "license": "CC0-1.0",
+      "url": "https://kenney.nl/assets/input-prompts",
+      "note": "Tutorial finger, displayed at 64 CSS px. Official pack is ../vendor-assets/kenney_input-prompts_1.5.zip (not shipped in the game). Licence: https://creativecommons.org/publicdomain/zero/1.0/ and licenses/kenney-input-prompts-1.5a.txt. Checked 2026-12-07."
+    },
+    {
+      "file": "src/assets/img/icon-clock.png",
+      "source": "Google Noto Emoji (2D PNG), file 2D/png/128/emoji_u23f0.png (alarm clock), resized to 64x64",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Fallback clock icon from Noto Emoji U+23F0, official 2D PNG. Licence copies: licenses/noto-emoji-README.md, licenses/noto-emoji-LICENSE.txt. Checked 2026-12-07. Final GPT art will overwrite this file (same key, size, anchor)."
+    },
+    {
+      "file": "src/assets/img/icon-coin.png",
+      "source": "Google Noto Emoji (2D PNG)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Fallback art from emoji_u1fa99 (coin), resized to the ASSET-SPEC size. Final GPT art will overwrite this file (same key, size, anchor)."
+    },
+    {
+      "file": "src/assets/img/icon-heart.png",
+      "source": "Google Noto Emoji (2D PNG)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Fallback art from emoji_u2764 (heart), resized to the ASSET-SPEC size. Final GPT art will overwrite this file (same key, size, anchor)."
+    },
+    {
+      "file": "src/assets/img/icon-lock.png",
+      "source": "Google Noto Emoji (2D PNG)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Fallback art from emoji_u1f512 (lock), resized to the ASSET-SPEC size. Final GPT art will overwrite this file (same key, size, anchor)."
+    },
+    {
+      "file": "src/assets/img/icon-paw.png",
+      "source": "Google Noto Emoji (2D PNG)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Fallback art from emoji_u1f43e (paw prints), resized to the ASSET-SPEC size. Final GPT art will overwrite this file (same key, size, anchor)."
+    },
+    {
+      "file": "src/assets/img/icon-star.png",
+      "source": "Google Noto Emoji (2D PNG)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Fallback art from emoji_u2b50 (star), resized to the ASSET-SPEC size. Final GPT art will overwrite this file (same key, size, anchor)."
+    },
+    {
+      "file": "src/assets/img/overlay-room-closed.png",
+      "source": "Local placeholder (project script)",
+      "license": "CC0-1.0 (project author)",
+      "url": "",
+      "note": "Grey placeholder: filename/size labels removed 2026-12-07, now a solid colour block (same file name, size and anchor). Replace with GPT art."
+    },
+    {
+      "file": "src/assets/img/owner-a-calm.png",
+      "source": "Google Noto Emoji person faces (emoji_u1f468 / u1f469 / u1f475 / u1f9d1) composited locally on a round avatar plate",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Owner avatar plate (fallback; owners are not full-body yet). Composited locally. Final art will overwrite this file."
+    },
+    {
+      "file": "src/assets/img/owner-a-worried.png",
+      "source": "Google Noto Emoji person faces (emoji_u1f468 / u1f469 / u1f475 / u1f9d1) composited locally on a round avatar plate; worried state adds a Kenney Emotes Pack speech-drop (CC0)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/; speech-drop CC0-1.0",
+      "url": "https://github.com/googlefonts/noto-emoji ; https://kenney.nl/assets/emotes-pack",
+      "note": "Owner avatar plate (fallback; owners are not full-body yet). Composited locally. Final art will overwrite this file."
+    },
+    {
+      "file": "src/assets/img/owner-b-calm.png",
+      "source": "Google Noto Emoji person faces (emoji_u1f468 / u1f469 / u1f475 / u1f9d1) composited locally on a round avatar plate",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Owner avatar plate (fallback; owners are not full-body yet). Composited locally. Final art will overwrite this file."
+    },
+    {
+      "file": "src/assets/img/owner-b-worried.png",
+      "source": "Google Noto Emoji person faces (emoji_u1f468 / u1f469 / u1f475 / u1f9d1) composited locally on a round avatar plate; worried state adds a Kenney Emotes Pack speech-drop (CC0)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/; speech-drop CC0-1.0",
+      "url": "https://github.com/googlefonts/noto-emoji ; https://kenney.nl/assets/emotes-pack",
+      "note": "Owner avatar plate (fallback; owners are not full-body yet). Composited locally. Final art will overwrite this file."
+    },
+    {
+      "file": "src/assets/img/owner-c-calm.png",
+      "source": "Google Noto Emoji person faces (emoji_u1f468 / u1f469 / u1f475 / u1f9d1) composited locally on a round avatar plate",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Owner avatar plate (fallback; owners are not full-body yet). Composited locally. Final art will overwrite this file."
+    },
+    {
+      "file": "src/assets/img/owner-c-worried.png",
+      "source": "Google Noto Emoji person faces (emoji_u1f468 / u1f469 / u1f475 / u1f9d1) composited locally on a round avatar plate; worried state adds a Kenney Emotes Pack speech-drop (CC0)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/; speech-drop CC0-1.0",
+      "url": "https://github.com/googlefonts/noto-emoji ; https://kenney.nl/assets/emotes-pack",
+      "note": "Owner avatar plate (fallback; owners are not full-body yet). Composited locally. Final art will overwrite this file."
+    },
+    {
+      "file": "src/assets/img/pet-cat-calm.png",
+      "source": "Google Noto Emoji (2D PNG)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Fallback art from emoji_u1f431 (cat face), resized to the ASSET-SPEC size. Final GPT art will overwrite this file (same key, size, anchor)."
+    },
+    {
+      "file": "src/assets/img/pet-cat-happy.png",
+      "source": "Google Noto Emoji (2D PNG)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Fallback art from emoji_u1f63a (grinning cat), resized to the ASSET-SPEC size. Final GPT art will overwrite this file (same key, size, anchor)."
+    },
+    {
+      "file": "src/assets/img/pet-cat-uneasy.png",
+      "source": "Google Noto Emoji (2D PNG)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Fallback art from emoji_u1f640 (weary cat), resized to the ASSET-SPEC size. Final GPT art will overwrite this file (same key, size, anchor)."
+    },
+    {
+      "file": "src/assets/img/pet-dog-calm.png",
+      "source": "Google Noto Emoji (2D PNG)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Fallback art from emoji_u1f436 (dog face), resized to the ASSET-SPEC size. Final GPT art will overwrite this file (same key, size, anchor)."
+    },
+    {
+      "file": "src/assets/img/pet-dog-happy.png",
+      "source": "Google Noto Emoji (2D PNG)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Fallback art from emoji_u1f436 (dog face), state variant made locally, resized to the ASSET-SPEC size. Final GPT art will overwrite this file (same key, size, anchor)."
+    },
+    {
+      "file": "src/assets/img/pet-dog-uneasy.png",
+      "source": "Google Noto Emoji (2D PNG)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Fallback art from emoji_u1f436 (dog face), state variant made locally, resized to the ASSET-SPEC size. Final GPT art will overwrite this file (same key, size, anchor)."
+    },
+    {
+      "file": "src/assets/img/pet-rabbit-calm.png",
+      "source": "Google Noto Emoji (2D PNG)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Fallback art from emoji_u1f430 (rabbit face), resized to the ASSET-SPEC size. Final GPT art will overwrite this file (same key, size, anchor)."
+    },
+    {
+      "file": "src/assets/img/pet-rabbit-happy.png",
+      "source": "Google Noto Emoji (2D PNG)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Fallback art from emoji_u1f430 (rabbit face), state variant made locally, resized to the ASSET-SPEC size. Final GPT art will overwrite this file (same key, size, anchor)."
+    },
+    {
+      "file": "src/assets/img/pet-rabbit-uneasy.png",
+      "source": "Google Noto Emoji (2D PNG)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Fallback art from emoji_u1f430 (rabbit face), state variant made locally, resized to the ASSET-SPEC size. Final GPT art will overwrite this file (same key, size, anchor)."
+    },
+    {
+      "file": "src/assets/img/plate-city-locked.png",
+      "source": "Local placeholder (project script)",
+      "license": "CC0-1.0 (project author)",
+      "url": "",
+      "note": "Grey placeholder: filename/size labels removed 2026-12-07, now a solid colour block (same file name, size and anchor). Replace with GPT art."
+    },
+    {
+      "file": "src/assets/img/plate-city-open.png",
+      "source": "Local placeholder (project script)",
+      "license": "CC0-1.0 (project author)",
+      "url": "",
+      "note": "Grey placeholder: filename/size labels removed 2026-12-07, now a solid colour block (same file name, size and anchor). Replace with GPT art."
+    },
+    {
+      "file": "src/assets/img/prop-comfort-toy.png",
+      "source": "Google Noto Emoji (2D PNG)",
+      "license": "Apache-2.0 (images, per repo README); repo root LICENSE file is OFL-1.1 (fonts) - copies in app/licenses/",
+      "url": "https://github.com/googlefonts/noto-emoji",
+      "note": "Fallback art from emoji_u1f9f8 (teddy bear), resized to the ASSET-SPEC size. Final GPT art will overwrite this file (same key, size, anchor)."
+    },
+    {
+      "file": "src/assets/img/result-panel.png",
+      "source": "Local Style C placeholder (Cream #F6EFDC, original alpha kept)",
+      "license": "CC0-1.0 (project author)",
+      "url": "",
+      "note": "Cream #F6EFDC fill, same file name, size and alpha as the previous grey panel (2026-12-07). Replace with official art (same file name, size and anchor)."
+    },
+    {
+      "file": "src/assets/img/title-owner-cat.png",
+      "source": "chatmodel.ai, Nano Banana Pro (upstream Google Gemini 3 Pro Image), generated 2026-12-06; final art batch 1, copied unchanged from the art team batch-1 output folder",
+      "license": "Use rights per platform and upstream terms (checked 2026-12-06)",
+      "url": "https://www.chatmodel.ai/image/3p1i9YaJJaodFSBb ; https://www.chatmodel.ai/image/D0U7VEbebshDBb9V ; terms: https://www.chatmodel.ai/legal/terms-and-conditions ; https://ai.google.dev/gemini-api/terms",
+      "note": "Final art (approved by design director and Friday 2026-12-06). Details in LICENSES.md."
+    },
+    {
+      "file": "src/assets/img/title-owner-dog.png",
+      "source": "chatmodel.ai, Nano Banana Pro (upstream Google Gemini 3 Pro Image), generated 2026-12-06; final art batch 1, copied unchanged from the art team batch-1 output folder",
+      "license": "Use rights per platform and upstream terms (checked 2026-12-06)",
+      "url": "https://www.chatmodel.ai/image/4Nw6NMduJttbwirA ; terms: https://www.chatmodel.ai/legal/terms-and-conditions ; https://ai.google.dev/gemini-api/terms",
+      "note": "Final art (approved by design director and Friday 2026-12-06). Details in LICENSES.md."
+    }
+  ]
+}

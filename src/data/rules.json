@@ -1,0 +1,38 @@
+{
+  "note": "Game rules from design doc 20 sections 3.2, 3.3, 3.8 that are not in the city config. City numbers live in cities/<id>.json.",
+  "conditionRoom": {
+    "checkup": "exam",
+    "sorePaw": "treatment",
+    "tummyTrouble": "pharmacy"
+  },
+  "roomOrder": [
+    "exam",
+    "treatment",
+    "pharmacy"
+  ],
+  "startOwnerPatience": 100,
+  "levelStars": {
+    "twoStarAvgS": 60,
+    "threeStarAvgS": 70,
+    "threeStarMaxLost": 0
+  },
+  "unlockNeedsStars": 1,
+  "faces": {
+    "petCalmGte": 70,
+    "petUneasyGte": 40,
+    "ownerWorriedBelow": 50
+  },
+  "lowBarWarnBelow": 30,
+  "tutorial": {
+    "autoDismissSec": 3,
+    "reassureTipBelow": 60
+  },
+  "bubbles": {
+    "minGapSec": 5,
+    "maxGapSec": 9,
+    "showSec": 2.2
+  },
+  "commandQueue": {
+    "max": 3
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "city": { "id": "melbourne", "name": "Melbourne", "unlock": "start" },
+  "fees": { "checkup": 30, "sorePaw": 45, "tummyTrouble": 40 },
+  "treat": { "exam": 3.0, "treatment": 4.0, "pharmacy": 3.0, "checkIn": 1.2 },
+  "pets": {
+    "cat":    { "mood": 80, "moodDrain": 1.0 },
+    "dog":    { "mood": 70, "moodDrain": 1.6 },
+    "rabbit": { "mood": 60, "moodDrain": 2.0 }
+  },
+  "links": {
+    "petScaredBelow": 40, "ownerDrainMulWhenPetScared": 1.4,
+    "ownerWorriedBelow": 30, "petDrainMulWhenOwnerWorried": 1.3,
+    "panicResumeAt": 20, "ownerDrainMulWhilePanic": 1.5,
+    "treatTimeMul": [ { "moodGte": 70, "mul": 0.85 }, { "moodGte": 30, "mul": 1.0 }, { "moodLt": 30, "mul": 1.4 } ],
+    "afterTreatMood": 10, "doorQueueDrainMul": 1.5, "checkoutOwnerDrainMul": 0.8
+  },
+  "tips": [ { "sGte": 75, "stars": 3, "tipPct": 0.40 }, { "sGte": 45, "stars": 2, "tipPct": 0.15 }, { "stars": 1, "tipPct": 0 } ],
+  "lostPenalty": 15,
+  "reassure": { "ownerPatience": 20, "cooldownSec": 8 },
+  "comfortToy": { "moodBoost": 25, "durationSec": 8, "petDrainMul": 0.4, "ownerDrainMul": 0.7, "cooldownSec": 5 },
+  "levels": [
+    { "id": "mel-1", "title": "First Day on Laneway", "timeSec": 75, "seats": 3, "rooms": ["exam"],
+      "pets": { "cat": 1.0 }, "conditions": { "cat": ["checkup"] },
+      "ownerDrain": 2.2, "spawn": { "initial": 2, "initialGapSec": 3, "intervalSec": [10, 12], "stopAtSec": 63, "max": 6 },
+      "goal": { "earn": 120, "maxLost": 2 }, "tools": ["reassure"] },
+    { "id": "mel-2", "title": "Tram Stop Rush", "timeSec": 90, "seats": 4, "rooms": ["exam", "treatment"],
+      "pets": { "cat": 0.5, "dog": 0.5 }, "conditions": { "cat": ["checkup"], "dog": ["sorePaw"] },
+      "ownerDrain": 2.8, "spawn": { "initial": 2, "initialGapSec": 3, "intervalSec": [8, 9], "stopAtSec": 78, "max": 9 },
+      "goal": { "earn": 220, "maxLost": 2 }, "tools": ["reassure", "comfortToy"] },
+    { "id": "mel-3", "title": "Laneway Lunch Rush", "timeSec": 100, "seats": 5, "rooms": ["exam", "treatment", "pharmacy"],
+      "pets": { "cat": 0.4, "dog": 0.35, "rabbit": 0.25 },
+      "conditions": { "cat": ["checkup", "sorePaw"], "dog": ["sorePaw", "tummyTrouble"], "rabbit": ["tummyTrouble"] },
+      "ownerDrain": 3.3, "spawn": { "initial": 3, "initialGapSec": 3, "intervalSec": [7, 8], "stopAtSec": 88, "max": 12 },
+      "goal": { "earn": 350, "maxLost": 2 }, "tools": ["reassure", "comfortToy"] }
+  ]
+}

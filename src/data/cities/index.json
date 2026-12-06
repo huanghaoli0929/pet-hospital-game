@@ -1,0 +1,10 @@
+{
+  "cities": [
+    { "id": "melbourne", "nameKey": "CITY_MELBOURNE", "country": "Australia", "mapPos": { "x": 0.887, "y": 0.858 }, "unlockedAtStart": true },
+    { "id": "tokyo", "nameKey": "CITY_TOKYO", "country": "Japan", "mapPos": { "x": 0.87, "y": 0.284 }, "unlockedAtStart": false },
+    { "id": "london", "nameKey": "CITY_LONDON", "country": "United Kingdom", "mapPos": { "x": 0.419, "y": 0.16 }, "unlockedAtStart": false },
+    { "id": "paris", "nameKey": "CITY_PARIS", "country": "France", "mapPos": { "x": 0.427, "y": 0.181 }, "unlockedAtStart": false },
+    { "id": "new-york", "nameKey": "CITY_NEW_YORK", "country": "United States", "mapPos": { "x": 0.181, "y": 0.244 }, "unlockedAtStart": false },
+    { "id": "cape-town", "nameKey": "CITY_CAPE_TOWN", "country": "South Africa", "mapPos": { "x": 0.479, "y": 0.828 }, "unlockedAtStart": false }
+  ]
+}

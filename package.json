@@ -1,0 +1,31 @@
+{
+  "name": "pet-hospital-game",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "validate": "node tools/validate-data.ts",
+    "test": "node --test tools/*.test.ts",
+    "build:static": "vite build --mode static",
+    "build:single": "vite build --mode single",
+    "build": "npm run validate && npm run typecheck && npm run build:static && npm run build:single",
+    "serve:subpath": "node tools/serve-subpath.ts",
+    "e2e": "node tools/e2e.mjs"
+  },
+  "dependencies": {
+    "@fontsource/nunito-sans": "^5.3.0",
+    "@fontsource/varela-round": "^5.3.0",
+    "gsap": "^3.15.1",
+    "phaser": "^4.2.1"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "vite": "^8.4.1",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
