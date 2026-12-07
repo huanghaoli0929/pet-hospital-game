@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run validate
+      # tools/spec23.test.ts checks a PNG with Pillow; the runner image has no Pillow by default.
+      - run: sudo apt-get update && sudo apt-get install -y python3-pil
       - run: npm test
       - run: npm run typecheck
       - run: npm run build:static
