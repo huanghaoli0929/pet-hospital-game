@@ -24,3 +24,8 @@ test('world map and result loading show no clinic copy (progress bar only)', () 
   // fadeTo passes the destination scene key so World Map / Result do not reuse the clinic line
   assert.equal(fade.includes('whenPlayable(scene, go, key)'), true);
 });
+
+test('loading announcement writes to #live, not the missing #aria', () => {
+  assert.equal(src.includes("getElementById('aria')"), false);
+  assert.equal(src.includes("getElementById('live')"), true);
+});

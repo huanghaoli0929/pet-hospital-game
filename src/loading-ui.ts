@@ -39,8 +39,8 @@ export function showLoading(scene: Phaser.Scene, dest: LoadingDest = 'Clinic'): 
   root.once(Phaser.GameObjects.Events.DESTROY, () => scene.load.off('progress', onProg));
   overlay = root;
   if (copy.aria) {
-    const aria = document.getElementById('aria');
-    if (aria) aria.textContent = copy.aria;
+    const live = document.getElementById('live');
+    if (live) live.textContent = copy.aria;
   }
 }
 

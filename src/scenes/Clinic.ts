@@ -11,6 +11,7 @@ import {
 import { capCentreTop, capsule, type Capsule } from '../ui-capsule.ts';
 import { GOAL_CARD, GUIDE, QUEUE_BADGE, STYLE_C, fingerAt, fingerOpaqueBox, goalCardWidth, guideCycleMs } from '../feature-style.ts';
 import { caseKey, roomKey } from '../string-keys.ts';
+import { SPEECH_BUBBLE, speechWrapWidth } from '../speech-bubble.ts';
 import { BAR_W, CARD_W, HEART_HIT, OWNER_AT, PET_AT, SELECT_HIT, type Rect } from '../card-layout.ts';
 import {
   ALL_POLYS, BAR_Y, CHECKOUT_STAND, LABEL_AT, QUEUE_STAND, RECEPTION_STAND, ROOM_POLYS, SEAT_Y, TRAY,
@@ -797,12 +798,24 @@ export class Clinic extends Phaser.Scene {
     const src = fromPet ? v.pet : v.owner;
     const x = Phaser.Math.Clamp(src.x + CARD_W / 2, 80, COLUMN.w - 80);
     const below = src.y < SEAT_Y - 40; // tray guests speak up; others speak down away from the HUD
-    const b = txt(this, x, below ? src.y + 122 : src.y - 22, s, 13, {
-      color: '#1f2a44', backgroundColor: fromPet ? '#e0f2fe' : '#ffffff', padding: { x: 8, y: 5 }, align: 'center', wordWrap: { width: 150 },
-    }).setOrigin(0.5, below ? 0 : 1).setDepth(800).setAlpha(0);
-    this.tweens.add({ targets: b, alpha: 1, duration: 150 });
+    const { fontSize, padX, padY } = SPEECH_BUBBLE;
+    // Measure unwrapped, then wrap only if the line cannot fit. A Phaser Text
+    // backgroundColor on a wrapped, centred, resolution-2 string was splitting
+    // the chrome and leaving a lone "N" on the checkout tray.
+    const text = txt(this, 0, 0, s, fontSize, { color: '#1f2a44', align: 'center' }).setOrigin(0.5, 0);
+    const wrapW = speechWrapWidth(text.width, x, COLUMN.w);
+    if (text.width > wrapW) text.setStyle({ wordWrap: { width: wrapW, useAdvancedWrap: true } });
+    const bw = Math.ceil(text.width) + padX * 2;
+    const bh = Math.ceil(text.height) + padY * 2;
+    const g = this.add.graphics();
+    g.fillStyle(fromPet ? 0xe0f2fe : 0xffffff, 1);
+    g.fillRect(-bw / 2, 0, bw, bh);
+    text.setPosition(0, padY);
+    const y = below ? src.y + 122 : src.y - 22;
+    const root = this.add.container(x, below ? y : y - bh, [g, text]).setDepth(800).setAlpha(0);
+    this.tweens.add({ targets: root, alpha: 1, duration: 150 });
     this.time.delayedCall(rules.bubbles.showSec * 1000, () => {
-      this.tweens.add({ targets: b, alpha: 0, duration: 200, onComplete: () => b.destroy() });
+      this.tweens.add({ targets: root, alpha: 0, duration: 200, onComplete: () => root.destroy() });
       this.bubbles--;
     });
   }
